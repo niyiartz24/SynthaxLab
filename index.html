@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,6 +55,12 @@
             letter-spacing: -0.5px;
         }
 
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
         .nav-links {
             display: flex;
             list-style: none;
@@ -87,6 +94,23 @@
         .nav-links a:hover,
         .nav-links a.active {
             color: #667eea;
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
         }
 
         .menu-toggle {
@@ -372,6 +396,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
+            margin-bottom: 1.5rem;
         }
 
         .tech-tag {
@@ -381,6 +406,244 @@
             border-radius: 20px;
             font-size: 0.85rem;
             border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .project-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border: 1px solid #667eea;
+            border-radius: 6px;
+        }
+
+        .project-link:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateX(5px);
+        }
+
+        /* ===== REVIEWS SECTION ===== */
+        .reviews-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-form-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .review-form-container h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .review-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 0.25rem;
+            font-size: 2rem;
+        }
+
+        .star {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #444;
+        }
+
+        .star:hover,
+        .star.active {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .rating-text {
+            margin-left: 1rem;
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        /* Reviews Grid */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .review-card.visible {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .author-info h4 {
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info .company {
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        .review-rating {
+            display: flex;
+            gap: 0.15rem;
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .review-date {
+            color: #808080;
+            font-size: 0.85rem;
+            text-align: right;
+        }
+
+        .no-reviews {
+            text-align: center;
+            color: #808080;
+            padding: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Form Status Messages */
+        .form-status {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .form-status.success {
+            background: rgba(76, 175, 80, 0.2);
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: #4caf50;
+            display: block;
+        }
+
+        .form-status.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid rgba(244, 67, 54, 0.5);
+            color: #f44336;
+            display: block;
+        }
+
+        .form-status.loading {
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.5);
+            color: #667eea;
+            display: block;
         }
 
         /* ===== ABOUT SECTION ===== */
@@ -426,73 +689,6 @@
             border: 1px solid rgba(102, 126, 234, 0.2);
             border-radius: 16px;
             padding: 3rem;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: #e0e0e0;
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(102, 126, 234, 0.3);
-            border-radius: 8px;
-            color: #e0e0e0;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #667eea;
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        /* Form Status Messages */
-        .form-status {
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: 500;
-            display: none;
-        }
-
-        .form-status.success {
-            background: rgba(76, 175, 80, 0.2);
-            border: 1px solid rgba(76, 175, 80, 0.5);
-            color: #4caf50;
-            display: block;
-        }
-
-        .form-status.error {
-            background: rgba(244, 67, 54, 0.2);
-            border: 1px solid rgba(244, 67, 54, 0.5);
-            color: #f44336;
-            display: block;
-        }
-
-        .form-status.loading {
-            background: rgba(102, 126, 234, 0.2);
-            border: 1px solid rgba(102, 126, 234, 0.5);
-            color: #667eea;
-            display: block;
         }
 
         /* Email Service Options */
@@ -660,12 +856,22 @@
         }
 
         /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .nav-center {
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+
         @media (max-width: 768px) {
             .menu-toggle {
                 display: flex;
             }
 
-            .nav-links {
+            .nav-center {
                 position: fixed;
                 top: 70px;
                 left: -100%;
@@ -673,13 +879,25 @@
                 background: rgba(10, 10, 10, 0.98);
                 width: 100%;
                 padding: 2rem;
-                gap: 1rem;
+                gap: 1.5rem;
                 transition: left 0.3s ease;
                 border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+                align-items: flex-start;
             }
 
-            .nav-links.active {
+            .nav-center.active {
                 left: 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .nav-cta {
+                width: 100%;
+                text-align: center;
             }
 
             .hero h1 {
@@ -695,16 +913,22 @@
             }
 
             .services-grid,
-            .projects-grid {
+            .projects-grid,
+            .reviews-grid {
                 grid-template-columns: 1fr;
             }
 
-            .contact-form {
+            .contact-form,
+            .review-form-container {
                 padding: 2rem;
             }
 
             .service-options {
                 flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -733,13 +957,17 @@
     <nav>
         <div class="nav-container">
             <div class="logo">SynthaxLab</div>
-            <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <div class="nav-center">
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a href="Join.html" class="nav-cta">Join Our Team</a>
+            </div>
             <div class="menu-toggle">
                 <span></span>
                 <span></span>
@@ -836,9 +1064,10 @@
                     <p>A comprehensive computer-based testing system with real-time grading, detailed analytics, and secure exam delivery for educational institutions.</p>
                     <div class="tech-tags">
                         <span class="tech-tag">JavaScript</span>
-                        <span class="tech-tag">HTML/CSS</span>
-                        <span class="tech-tag">FIREBASE</span>
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
                     </div>
+                    <a href="https://example.com/cbt-platform" class="project-link" target="_blank">View Project →</a>
                 </div>
             </div>
             <div class="project-card">
@@ -851,6 +1080,7 @@
                         <span class="tech-tag">JavaScript</span>
                         <span class="tech-tag">Backend API</span>
                     </div>
+                    <a href="https://example.com/ecommerce" class="project-link" target="_blank">View Project →</a>
                 </div>
             </div>
             <div class="project-card">
@@ -863,6 +1093,7 @@
                         <span class="tech-tag">Charts</span>
                         <span class="tech-tag">REST API</span>
                     </div>
+                    <a href="https://example.com/dashboard" class="project-link" target="_blank">View Project →</a>
                 </div>
             </div>
             <div class="project-card">
@@ -875,7 +1106,59 @@
                         <span class="tech-tag">Database</span>
                         <span class="tech-tag">Cloud</span>
                     </div>
+                    <a href="https://example.com/webapp" class="project-link" target="_blank">View Project →</a>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <h2 class="section-title">Client Reviews</h2>
+        <div class="reviews-container">
+            <!-- Review Form -->
+            <div class="review-form-container">
+                <h3>Leave a Review</h3>
+                <form class="review-form" id="reviewForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reviewName">Your Name *</label>
+                            <input type="text" id="reviewName" name="name" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="reviewCompany">Company/Organization</label>
+                            <input type="text" id="reviewCompany" name="company" placeholder="Acme Inc. (Optional)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating *</label>
+                        <div class="rating-input">
+                            <div class="star-rating" id="starRating">
+                                <span class="star" data-rating="1">★</span>
+                                <span class="star" data-rating="2">★</span>
+                                <span class="star" data-rating="3">★</span>
+                                <span class="star" data-rating="4">★</span>
+                                <span class="star" data-rating="5">★</span>
+                            </div>
+                            <span class="rating-text" id="ratingText">Select a rating</span>
+                        </div>
+                        <input type="hidden" id="reviewRating" name="rating" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Your Review *</label>
+                        <textarea id="reviewText" name="review" required placeholder="Share your experience working with SynthaxLab..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="reviewSubmitBtn">Submit Review</button>
+                    <div class="form-status" id="reviewFormStatus"></div>
+                </form>
+            </div>
+
+            <!-- Reviews Display -->
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Reviews will be dynamically loaded here -->
+            </div>
+            <div class="no-reviews" id="noReviews" style="display: none;">
+                No reviews yet. Be the first to share your experience!
             </div>
         </div>
     </section>
@@ -907,7 +1190,7 @@
                         <label for="formspree">Formspree</label>
                     </div>
                     <div class="service-option" data-service="emailjs">
-                      <input type="radio" name="email-service" id="emailjs" value="emailjs">
+                        <input type="radio" name="email-service" id="emailjs" value="emailjs">
                         <label for="emailjs">EmailJS</label>
                     </div>
                     <div class="service-option" data-service="mailto">
@@ -937,8 +1220,8 @@
                 <!-- Mailto Config -->
                 <div class="service-config" id="mailto-config">
                     <label>Your Email Address:</label>
-                    <input type="email" id="mailto-email" placeholder="synthaxlab2025@gmail.com">
-                    <p class="config-note">Note: Mailto opens the user's email client.</p>
+                    <input type="email" id="mailto-email" placeholder="hello@synthaxlab.com">
+                    <p class="config-note">Note: Mailto opens the user's email client. Not recommended for production.</p>
                 </div>
             </div>
 
@@ -987,16 +1270,16 @@
     <script>
         // ===== MOBILE MENU TOGGLE =====
         const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
+        const navCenter = document.querySelector('.nav-center');
 
         menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+            navCenter.classList.toggle('active');
         });
 
         // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
+        document.querySelectorAll('.nav-links a, .nav-cta').forEach(link => {
             link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
+                navCenter.classList.remove('active');
             });
         });
 
@@ -1068,23 +1351,184 @@
             });
         });
 
+        // ===== REVIEW SYSTEM =====
+        let selectedRating = 0;
+        const stars = document.querySelectorAll('.star');
+        const ratingText = document.getElementById('ratingText');
+        const reviewRatingInput = document.getElementById('reviewRating');
+
+        // Star rating interaction
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                reviewRatingInput.value = selectedRating;
+                updateStars();
+                updateRatingText();
+            });
+
+            star.addEventListener('mouseenter', function() {
+                const rating = parseInt(this.dataset.rating);
+                highlightStars(rating);
+            });
+        });
+
+        document.getElementById('starRating').addEventListener('mouseleave', function() {
+            updateStars();
+        });
+
+        function highlightStars(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function updateStars() {
+            highlightStars(selectedRating);
+        }
+
+        function updateRatingText() {
+            const ratings = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+            ratingText.textContent = ratings[selectedRating] || 'Select a rating';
+        }
+
+        // Load reviews from localStorage
+        function loadReviews() {
+            const reviews = JSON.parse(localStorage.getItem('synthaxlabReviews') || '[]');
+            const reviewsGrid = document.getElementById('reviewsGrid');
+            const noReviews = document.getElementById('noReviews');
+
+            if (reviews.length === 0) {
+                noReviews.style.display = 'block';
+                reviewsGrid.style.display = 'none';
+                return;
+            }
+
+            noReviews.style.display = 'none';
+            reviewsGrid.style.display = 'grid';
+            reviewsGrid.innerHTML = '';
+
+            // Sort by date (newest first)
+            reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            reviews.forEach((review, index) => {
+                const reviewCard = createReviewCard(review);
+                reviewCard.style.animationDelay = `${index * 0.1}s`;
+                reviewsGrid.appendChild(reviewCard);
+                observer.observe(reviewCard);
+            });
+        }
+
+        function createReviewCard(review) {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+
+            const initials = review.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            const starsHtml = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+            
+            const date = new Date(review.date);
+            const formattedDate = date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+
+            card.innerHTML = `
+                <div class="review-header">
+                    <div class="review-author">
+                        <div class="author-avatar">${initials}</div>
+                        <div class="author-info">
+                            <h4>${review.name}</h4>
+                            ${review.company ? `<p class="company">${review.company}</p>` : ''}
+                        </div>
+                    </div>
+                    <div class="review-rating">${starsHtml}</div>
+                </div>
+                <p class="review-text">${review.review}</p>
+                <p class="review-date">${formattedDate}</p>
+            `;
+
+            return card;
+        }
+
+        // Handle review form submission
+        const reviewForm = document.getElementById('reviewForm');
+        const reviewSubmitBtn = document.getElementById('reviewSubmitBtn');
+        const reviewFormStatus = document.getElementById('reviewFormStatus');
+
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (selectedRating === 0) {
+                reviewFormStatus.className = 'form-status error';
+                reviewFormStatus.textContent = 'Please select a rating before submitting.';
+                return;
+            }
+
+            const name = document.getElementById('reviewName').value.trim();
+            const company = document.getElementById('reviewCompany').value.trim();
+            const reviewText = document.getElementById('reviewText').value.trim();
+
+            const newReview = {
+                id: Date.now(),
+                name: name,
+                company: company,
+                rating: selectedRating,
+                review: reviewText,
+                date: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            const reviews = JSON.parse(localStorage.getItem('synthaxlabReviews') || '[]');
+            reviews.push(newReview);
+            localStorage.setItem('synthaxlabReviews', JSON.stringify(reviews));
+
+            // Show success message
+            reviewFormStatus.className = 'form-status success';
+            reviewFormStatus.textContent = '✓ Thank you for your review! It has been added successfully.';
+
+            // Reset form
+            reviewForm.reset();
+            selectedRating = 0;
+            updateStars();
+            updateRatingText();
+
+            // Reload reviews
+            loadReviews();
+
+            // Scroll to reviews grid
+            setTimeout(() => {
+                document.getElementById('reviewsGrid').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }, 500);
+
+            // Clear status after 5 seconds
+            setTimeout(() => {
+                reviewFormStatus.className = 'form-status';
+                reviewFormStatus.textContent = '';
+            }, 5000);
+        });
+
+        // Load reviews on page load
+        loadReviews();
+
         // ===== EMAIL SERVICE SELECTOR =====
         const serviceOptions = document.querySelectorAll('.service-option');
         const serviceConfigs = document.querySelectorAll('.service-config');
 
         serviceOptions.forEach(option => {
             option.addEventListener('click', function() {
-                // Remove active class from all options
                 serviceOptions.forEach(opt => opt.classList.remove('active'));
-                
-                // Add active class to clicked option
                 this.classList.add('active');
                 
-                // Check the radio button
                 const radio = this.querySelector('input[type="radio"]');
                 radio.checked = true;
                 
-                // Show corresponding config
                 const serviceName = this.dataset.service;
                 serviceConfigs.forEach(config => {
                     config.classList.remove('active');
@@ -1093,7 +1537,7 @@
             });
         });
 
-        // ===== FORM SUBMISSION WITH MULTIPLE EMAIL SERVICES =====
+        // ===== CONTACT FORM SUBMISSION =====
         const contactForm = document.getElementById('contactForm');
         const formStatus = document.getElementById('formStatus');
         const submitBtn = document.getElementById('submitBtn');
@@ -1105,10 +1549,8 @@
             const email = document.getElementById('email').value.trim();
             const message = document.getElementById('message').value.trim();
             
-            // Get selected service
             const selectedService = document.querySelector('input[name="email-service"]:checked').value;
             
-            // Disable submit button and show loading
             submitBtn.disabled = true;
             submitBtn.textContent = 'Sending...';
             formStatus.className = 'form-status loading';
@@ -1172,7 +1614,6 @@
                 throw new Error('Please fill in all EmailJS credentials in the configuration above.');
             }
             
-            // Load EmailJS SDK dynamically
             if (typeof emailjs === 'undefined') {
                 const script = document.createElement('script');
                 script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js';
@@ -1287,11 +1728,6 @@
             copyrightYear.innerHTML = `&copy; ${year} SynthaxLab. All rights reserved.`;
         }
 
-        // ===== PRELOAD ANIMATIONS =====
-        window.addEventListener('load', () => {
-            document.body.style.opacity = '1';
-        });
-
         // ===== SAVE EMAIL SERVICE PREFERENCES TO LOCAL STORAGE =====
         const emailServiceRadios = document.querySelectorAll('input[name="email-service"]');
         
@@ -1312,7 +1748,7 @@
         if (savedEmailJSService) document.getElementById('emailjs-service').value = savedEmailJSService;
         if (savedEmailJSTemplate) document.getElementById('emailjs-template').value = savedEmailJSTemplate;
         if (savedEmailJSKey) document.getElementById('emailjs-public-key').value = savedEmailJSKey;
-        if (savedMailtoEmail) document.getElementById('mailto-email').value = savedMailtoEmail;
+        if(savedMailtoEmail) document.getElementById('mailto-email').value = savedMailtoEmail;
         
         // Save preferences on change
         emailServiceRadios.forEach(radio => {
